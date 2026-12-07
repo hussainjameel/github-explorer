@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore GitHub developers and their repositories.">
+    <title>GitHub Explorer</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <header class="navbar">
+            <div class="brand">
+                <span class="brand-icon">⌘</span>
+                <span>GitHub<span class="brand-light">Explorer</span></span>
+            </div>
+
+            <span class="nav-label">DEVELOPER ANALYTICS</span>
+        </header>
+
+        <main>
+            <section class="hero">
+                <span class="eyebrow">DEVELOPER INSIGHTS</span>
+
+                <h1>Explore the world of <span>GitHub.</span></h1>
+
+                <p>
+                    Discover developers, explore repositories
+                    and analyse their open-source footprint.
+                </p>
+
+                <form id="search-form" class="search-form">
+                    <span class="search-icon">⌕</span>
+
+                    <input
+                        type="text"
+                        id="username-input"
+                        placeholder="Enter GitHub username (e.g. torvalds)"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="search-button">
+                        Explore <span>→</span>
+                    </button>
+                </form>
+
+                <div class="suggestions">
+                    Try:
+                    <button class="suggestion" data-username="torvalds">torvalds</button>
+                    <button class="suggestion" data-username="gaearon">gaearon</button>
+                    <button class="suggestion" data-username="sindresorhus">sindresorhus</button>
+                </div>
+            </section>
+
+            <section id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Fetching developer information from GitHub...</p>
+            </section>
+
+            <section id="error-message" class="error-message hidden"></section>
+
+            <section id="dashboard" class="dashboard hidden">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">DEVELOPER OVERVIEW</span>
+                        <h2>Profile analytics</h2>
+                    </div>
+                    <span class="live-indicator">● LIVE DATA</span>
+                </div>
+
+                <div class="profile-card">
+                    <div class="profile-main">
+                        <img id="avatar" src="" alt="Developer avatar">
+
+                        <div class="profile-info">
+                            <h2 id="name">Developer Name</h2>
+                            <a id="profile-link" href="#" target="_blank" rel="noopener noreferrer">
+                                @username ↗
+                            </a>
+                            <p id="bio"></p>
+
+                            <div class="profile-meta">
+                                <span id="location"></span>
+                                <span id="company"></span>
+                                <span id="blog"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a id="github-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="github-button">
+                        View GitHub ↗
+                    </a>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Repositories</span>
+                        <strong id="repo-count">0</strong>
+                        <small>Public repositories</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Followers</span>
+                        <strong id="followers">0</strong>
+                        <small>People following</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Total Stars</span>
+                        <strong id="total-stars">0</strong>
+                        <small>Across fetched repositories</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Total Forks</span>
+                        <strong id="total-forks">0</strong>
+                        <small>Across fetched repositories</small>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">TECH STACK</span>
+                                <h3>Languages</h3>
+                            </div>
+                        </div>
+
+                        <div id="languages" class="languages-list">
+                            <p class="muted">Language statistics will appear here.</p>
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-heading">
+                            <div>
+                                <span class="eyebrow">COMMUNITY</span>
+                                <h3>Social statistics</h3>
+                            </div>
+                        </div>
+
+                        <div class="social-stats">
+                            <div>
+                                <span>Following</span>
+                                <strong id="following">0</strong>
+                            </div>
+
+                            <div>
+                                <span>Account created</span>
+                                <strong id="created-at">-</strong>
+                            </div>
+
+                            <div>
+                                <span>Fetched repositories</span>
+                                <strong id="fetched-repos">0</strong>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+
+                <section class="repositories-section">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">OPEN SOURCE</span>
+                            <h3>Popular repositories</h3>
+                        </div>
+                        <span id="repo-subtitle" class="muted"></span>
+                    </div>
+
+                    <div id="repositories" class="repositories-grid"></div>
+                </section>
+
+            </section>
+        </main>
+
+        <footer>
+            <p>GitHub Explorer · Built with Node.js, TypeScript & Docker</p>
+            <p>Data provided by the GitHub REST API</p>
+        </footer>
+
+    </div>
+</body>
+</html>
