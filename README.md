@@ -263,11 +263,7 @@ The `.dockerignore` file excludes unnecessary files such as `node_modules`, `dis
 ## 👨‍💻 Author
 
 **Hussain Jameel**
-
-- GitHub: [@hussainjameel](https://github.com/hussainjameel)
 - Portfolio: [hussainjameel.dev](https://hussainjameel.dev)
 
 
-output_path = "/mnt/data/README.md"
-pypandoc.convert_text(markdown, "md", format="md", outputfile=output_path, extra_args=["--standalone"])
-print(f"Created: {output_path}")
+
