@@ -1,21 +1,7 @@
-import pypandoc
-
-markdown = r'''# GitHub Explorer 🚀
-
 A GitHub Developer Analytics Dashboard built with **Node.js, TypeScript, Express.js and Docker**. Explore GitHub profiles, analyse repository statistics, view programming language distributions and discover popular repositories through a clean dashboard.
 
 The application fetches public GitHub data through the GitHub REST API and presents it in an interactive dashboard.
 
-## ✨ Features
-
-- **GitHub Profile Search** – Search developers by their GitHub username.
-- **Profile Overview** – View profile information, avatar, bio and GitHub links.
-- **Developer Statistics** – Explore repositories, followers, stars and forks.
-- **Repository Explorer** – Browse recently updated repositories.
-- **Language Distribution** – Visualise programming languages used across repositories.
-- **Popular Repositories** – Explore repositories based on their star counts.
-- **REST API** – Backend endpoints for retrieving GitHub user and repository information.
-- **Docker Support** – Build, package and run the complete application inside a Docker container.
 
 ## 🛠️ Tech Stack
 
@@ -281,10 +267,6 @@ The `.dockerignore` file excludes unnecessary files such as `node_modules`, `dis
 - GitHub: [@hussainjameel](https://github.com/hussainjameel)
 - Portfolio: [hussainjameel.dev](https://hussainjameel.dev)
 
-## 📄 License
-
-Add a `LICENSE` file before specifying a license for this project.
-'''
 
 output_path = "/mnt/data/README.md"
 pypandoc.convert_text(markdown, "md", format="md", outputfile=output_path, extra_args=["--standalone"])
