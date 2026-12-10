@@ -3,7 +3,7 @@ A GitHub Developer Analytics Dashboard built with **Node.js, TypeScript, Express
 The application fetches public GitHub data through the GitHub REST API and presents it in an interactive dashboard.
 
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |---|---|
@@ -122,7 +122,7 @@ Open:
 http://localhost:3000
 ```
 
-## 🔌 API Endpoints
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -254,13 +254,8 @@ docker build -t github-explorer .
 
 The `.dockerignore` file excludes unnecessary files such as `node_modules`, `dist`, `.git` and local environment files from the Docker build context.
 
-## 📌 Notes
 
-- The application retrieves publicly available GitHub information.
-- GitHub API rate limits apply to unauthenticated requests.
-- Repository statistics are calculated from the repositories retrieved by the application and may not represent a developer's entire GitHub history.
-
-## 👨‍💻 Author
+## Author
 
 **Hussain Jameel**
 - Portfolio: [hussainjameel.dev](https://hussainjameel.dev)
